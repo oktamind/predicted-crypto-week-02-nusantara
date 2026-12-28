@@ -90,7 +90,7 @@ async function placeOrder(symbol, side, qty) {
   const body = {
     client_order_id: `mf1.${COMMIT8}.${state.counter}`,
     symbol, asset_class: "crypto", side, type: "market",
-    time_in_force: "ioc", qty: String(qty),
+    time_in_force: "gtc", qty: String(qty),
   };
   const out = await api("/v1/orders", { method: "POST", body: JSON.stringify(body) });
   const o = out.order || out;
